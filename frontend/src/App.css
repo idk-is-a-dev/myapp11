@@ -1,0 +1,110 @@
+.App {
+    min-height: 100vh;
+    position: relative;
+    isolation: isolate;
+}
+
+/* Glass button base */
+.glass-btn {
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.06) 0%,
+        rgba(255, 255, 255, 0.02) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.12),
+        transparent
+    );
+    transform: translateX(-150%) skewX(-20deg);
+    pointer-events: none;
+}
+
+.glass-btn:hover {
+    border-color: rgba(160, 190, 255, 0.45);
+    background: linear-gradient(
+        135deg,
+        rgba(120, 160, 255, 0.12) 0%,
+        rgba(60, 100, 200, 0.06) 100%
+    );
+    transform: translateY(-2px);
+    box-shadow:
+        0 12px 40px -10px rgba(80, 130, 255, 0.35),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.glass-btn:hover::before {
+    animation: shine 0.9s ease-out;
+}
+
+.glass-btn:active {
+    transform: translateY(0);
+}
+
+/* Pill variant */
+.pill {
+    border-radius: 999px;
+}
+
+/* Constellation canvas */
+.constellation-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Title gradient */
+.title-grad {
+    background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #c8d8ff 60%,
+        #7fa0ff 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -0.04em;
+}
+
+/* Subtle vertical divider */
+.divider-vert {
+    width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(255,255,255,0.18), transparent);
+}
+
+/* Icon container */
+.icon-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-btn:hover .icon-wrap {
+    background: rgba(140, 170, 255, 0.12);
+    border-color: rgba(160, 190, 255, 0.35);
+    transform: scale(1.04);
+}
